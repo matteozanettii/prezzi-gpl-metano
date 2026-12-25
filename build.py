@@ -190,6 +190,8 @@ def page(title, desc, body, path):
     return f"""<!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-site-verification" content="BGUHpO5Y4BDSjS9zNjca-uEilcfFxhID3103iU4ORpA">
+<meta name="msvalidate.01" content="21C8ACD489955991958289E89FCC5D9F">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{canon}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
