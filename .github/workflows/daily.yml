@@ -1,0 +1,27 @@
+# Automazione giornaliera: dati MIMIT freschi -> sito statico -> Cloudflare Pages.
+# Attiva solo quando il progetto vive in un repo GitHub con i secret impostati:
+#   CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID
+# e la variabile BASE_URL (es. https://prezzi-gas.pages.dev).
+name: Aggiornamento giornaliero prezzi
+on:
+  schedule:
+    - cron: "30 8 * * *"   # ogni mattina UTC (MIMIT pubblica in mattinata)
+  workflow_dispatch: {}
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Genera sito dai dati MIMIT
+        env:
+          BASE_URL: ${{ vars.BASE_URL }}
+        run: python3 build.py
+      - name: Pubblica su Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy site --project-name=prezzi-gas
