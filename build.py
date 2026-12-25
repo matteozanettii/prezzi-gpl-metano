@@ -36,9 +36,12 @@ FUELS = {
                "match": lambda n: "HVO" in n.upper()},
 }
 MAX_AGE_DAYS = 14          # prezzi comunicati oltre: esclusi
-AD_PLACEHOLDER = """<!-- SPAZIO PUBBLICITARIO: inserire qui il codice Monetag/Adsterra/HilltopAds
-     solo dopo consenso esplicito di Matteo. Nessun codice reale in questa build. -->
-<div class="ad" data-ad-slot="in-page" aria-hidden="true">Pubblicità</div>"""
+AD_PLACEHOLDER = """<!-- Adsterra Native Banner pulito, approvato da Matteo il 25/12/2026.
+     Nessun popunder, social bar o formato invasivo. -->
+<div class="ad" data-ad-slot="adsterra-native">
+<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/ce7274a5ecf576a746cd51091e17f4b7"></script>
+<div id="container-ce7274a5ecf576a746cd51091e17f4b7"></div>
+</div>"""
 
 CSS = """
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
@@ -200,7 +203,8 @@ def page(title, desc, body, path):
 Ministero delle Imprese e del Made in Italy (MIMIT), open data con licenza
 <a href="https://www.dati.gov.it/content/italian-open-data-license-v20">IODL 2.0</a>:
 <a href="https://www.mimit.gov.it/it/open-data/elenco-dataset/carburanti-prezzi-praticati-e-anagrafica-degli-impianti">fonte dati</a>.
-Verifica sempre il prezzo sul totem prima di fare rifornimento.</footer>
+Verifica sempre il prezzo sul totem prima di fare rifornimento.
+Il sito mostra pubblicità di terze parti (Adsterra), che possono usare cookie o tecnologie simili secondo le loro informative.</footer>
 </body></html>"""
 
 
